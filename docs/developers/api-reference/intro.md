@@ -55,19 +55,23 @@ Send collection and wallet addresses as `0x`-prefixed hex, in any case. The gate
 
 ## Errors
 
-`403` responses, and `401` from a failed sign-in, have a JSON body with a `code` and a `message`. A `401` for a missing or invalid token has no body.
+Every error has a JSON body with a `code` and a `message`, except a `400` from a field check, which has a `field` and a `message`:
+
+```json
+{ "code": "conversation_access_forbidden", "message": "caller has no access to any of this conversation's participating agents" }
+```
 
 | Status | When |
 | --- | --- |
-| `400` | A parameter or body field is invalid. The body is JSON with `field` and `message`, or plain text for unreadable input. |
-| `401` | No token, an invalid or expired token, or a failed sign-in. |
+| `400` | A field is invalid (`field` and `message`), or the query, path or body can't be read (`invalid_query`, `invalid_params`, `invalid_body`). |
+| `401` | No token, or an invalid or expired one (`unauthorized`). A failed sign-in has its own codes, see [Authentication](./authentication.md). |
 | `403` | The wallet has no access to the agent (`agent_access_forbidden`) or the conversation (`conversation_access_forbidden`). See [Ownership](./authentication.md#ownership). |
-| `404` | The resource doesn't exist. |
-| `429` | Too many requests. The gateway allows 50 per second per IP by default (`RATE_LIMIT__REQUESTS_PER_SECOND`). |
-| `500` | An internal error. The body is plain text. |
-| `502` | The gateway couldn't reach an underlying service, or couldn't resolve an ENS name. |
+| `404` | The resource doesn't exist, for example `agent_not_found`. |
+| `429` | Too many requests (`too_many_requests`). The gateway allows 50 per second per IP by default (`RATE_LIMIT__REQUESTS_PER_SECOND`). |
+| `500` | An internal error. The `message` is always `internal server error`. |
+| `502` | An underlying service failed: the registry (`agent_registry_unavailable`), the conversation broker (`conversation_broker_unavailable`) or the agent's runtime (`agent_node_unreachable`), or the agent's URL couldn't be resolved (`agent_url_unresolved`). |
 
-Successful calls return `200`, except force-conclude, which returns `204`.
+Successful calls return `200`, except sign-out, linking a wallet to a channel user and force-conclude, which return `204` with no body.
 
 ## Pagination
 
