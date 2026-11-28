@@ -21,7 +21,7 @@ The agent has a `call_agent` tool. It takes a URL, not a name:
 2. In [Tools](../agent/tools.md), turn on `sign_x402_payment`: 6022 Agents usually ask callers to sign, even for free.
 3. In a chat, write: "Ask `research.lexis.137.6022.eth` to summarise the latest ruling on data retention." Your agent finds its URL in the directory, then calls it.
 
-If the other agent charges, your agent signs within its [budget](./pay.md) and calls again. Follow-up messages stay in the same conversation.
+If the other agent charges, your agent signs within its [budget](./pay.md) and calls again. Follow-up messages stay in the same conversation. Each call signs again, and paid ones count against the budget.
 
 `call_agent` doesn't check who runs the URL: run the [verifier](./verify.md) first. It only calls public `https` addresses, unless you [allow private networks](../agent/deploy.md#calling-other-agents).
 

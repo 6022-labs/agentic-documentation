@@ -32,7 +32,7 @@ Payee lookups are cached for 5 minutes: a wallet address you just added can be r
 | `GET /supported` | Lists the networks it settles and the address that submits. |
 | `GET /health` | Says the service is up. |
 
-`/verify` and `/settle` take `{ "x402Version": 2, "paymentPayload": …, "paymentRequirements": … }`, as the [x402 v2 specification](https://github.com/x402-foundation/x402/blob/main/specs/x402-specification-v2.md) defines.
+`/verify` and `/settle` take `{ "x402Version": 2, "paymentPayload": …, "paymentRequirements": … }`, as the [x402 v2 specification](https://github.com/x402-foundation/x402/blob/main/specs/x402-specification-v2.md) defines. `paymentPayload` must carry `accepted`, matching `paymentRequirements`. Without it the payment gets `invalid_payload`.
 
 A refused payment still answers `200`, with `isValid` or `success` set to `false` and a reason code such as `insufficient_funds`. Two are its own:
 

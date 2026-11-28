@@ -10,7 +10,7 @@ When your agent calls an agent that charges, it signs a payment from its own wal
 <RuntimeTabs skills={["call-agent-a2a"]}>
 <Runtime value="agent-node">
 
-1. Send the token to the agent's wallet. Its address is on the **Identity** page.
+1. Send the token to the agent's wallet. Its address is on the **Identity** page. If the token doesn't support EIP-3009 (USDC does), also send a little of the chain's gas token: the agent approves Permit2 once, before its first payment.
 2. On **Payments**, under **Spending policy**, add a spending rule:
    - pick the network, the token and the receiving wallets it may pay;
    - set a maximum per payment;

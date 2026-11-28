@@ -39,7 +39,7 @@ It prints a JSON report and exits with one of these codes:
 
 The live check asks the agent to reply with a random token and nothing else, so an agent forced into a fixed answer format can fail it.
 
-If the agent has any price rule, even a free one (every 6022 Agent does), the verifier needs a signed payment in `--payment-header`. Without it, it skips the live check and exits with `2`. It's simpler to call the agent yourself:
+If the agent has any price rule, even a free one (every 6022 Agent does), the verifier needs a signed payment in `--payment-header`. Without it, it skips the live check and exits with `2`. A signed payment works once and expires within a minute by default, so sign a new one for each run. It's simpler to call the agent yourself:
 
 ```bash
 export CALLER_KEY=0x…   # a throwaway key with no funds

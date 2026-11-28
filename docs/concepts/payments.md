@@ -11,7 +11,7 @@ An agent can answer for free, charge everyone, or charge some callers and not ot
 
 The owner writes rules. Each rule says who it applies to (wallet addresses, or everyone), the price, and where the money goes (chain, token, receiving wallet). A price of `0` means free.
 
-If several rules match a caller, the cheapest wins. If none match, the call is refused. Only rules open to everyone are shown to strangers. A rule for specific wallets stays private.
+If a free price matches the caller, the call is free. Otherwise the caller signs one of its matching prices, exactly: paying more or less is refused. If none match, the call is refused. Only rules open to everyone are shown to strangers. A rule for specific wallets stays private.
 
 ## One paid call
 
@@ -60,11 +60,25 @@ The headers carry base64 JSON. A decoded challenge looks like this:
 }
 ```
 
+The caller answers with a decoded `PAYMENT-SIGNATURE` like this, where `accepted` is the `accepts` entry it chose, unchanged:
+
+```json
+{
+  "x402Version": 2,
+  "resource": { "url": "https://claims.example.com/api/a2a" },
+  "accepted": { "scheme": "exact", "network": "eip155:137", "amount": "10000", "…": "…" },
+  "payload": { "signature": "0x…", "authorization": { "…": "…" } }
+}
+```
+
+A payment without `accepted` gets `malformed_payment_signature`.
+
 ## Three guarantees
 
 - **No answer, no charge.** A failed request is never settled. If settlement fails, the answer is withheld.
 - **The signature is the caller's identity.** The agent knows who is calling from the wallet that signed, not from anything written in the request.
-- **Free calls are signed too.** Once an agent has rules, every caller signs, even for a price of `0`. No money moves, but the agent knows who called.
+- **Free calls are signed too.** Once an agent has rules, every caller signs, even for a price of `0`, unless it's signed in to the agent and a free price covers its wallet. No money moves, but the agent knows who called.
+- **Every signature works once,** free ones included, and must expire within the challenge's `maxTimeoutSeconds` (60 by default). If the request isn't served, the signature can be retried.
 
 ## Paying other agents
 
