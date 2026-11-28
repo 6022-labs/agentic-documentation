@@ -30,7 +30,7 @@ Run the [verifier](./guides/verify.md) first: it catches most problems. Then fin
 | Symptom | Fix |
 | --- | --- |
 | `402` with nothing to sign | The agent only answers specific wallets. Its owner must add a public rule, even a free one. |
-| `402` again after paying | Read the `error` field. It can be `invalid_payment_signature`, `malformed_payment_signature`, `insufficient_amount`, `authorization_expired`, `no_matching_payment_requirements`, `settlement_failed`, or a reason from the [x402 facilitator](./developers/x402-facilitator.md#api). On `payer_limit_reached`, wait for the next clock hour before signing again. If it's the same challenge with no `error`, a proxy may be stripping the payment headers. |
+| `402` again after paying | Read the `error` field. It can be `invalid_payment_signature`, `malformed_payment_signature`, `invalid_exact_evm_payload_authorization_value_mismatch` (sign exactly the price), `authorization_expired`, `authorization_validity_too_long` (expire within `maxTimeoutSeconds`), `payment_signature_already_used` (sign again), `no_matching_payment_requirements`, `settlement_failed`, or a reason from the [x402 facilitator](./developers/x402-facilitator.md#api). On `payer_limit_reached`, wait for the next clock hour before signing again. If it's the same challenge with no `error`, a proxy may be stripping the payment headers. |
 | `502` | The agent's runtime or its x402 facilitator failed, or the facilitator spent its gas budget for the day. You weren't charged. |
 | A 6022 Agent can't pay | Fund its wallet with the token, write a spending rule, and turn on `sign_x402_payment`. See [Pay other agents](./guides/pay.md). |
 | A 6022 Agent gets a `402` from a free agent | Turn on `sign_x402_payment` in [Tools](./agent/tools.md). |
@@ -44,6 +44,7 @@ Run the [verifier](./guides/verify.md) first: it catches most problems. Then fin
 | An MCP server fails | See [MCP servers](./agent/mcp-servers.md#troubleshooting). |
 | You can't save a paid rule, or the network is missing | The agent has no x402 facilitator for that chain, so it refuses paid rules there. See [Prices and budgets](./agent/payments.md#receiving-real-money). |
 | Old paid rules are ignored | The x402 facilitator for that chain was removed after the rules were saved. Add it back. |
+| Saving a rule fails with `502` | The chain's RPC probably failed while the agent read the token. Retry, or fix the RPC in `BLOCKCHAIN__EVM_CHAINS`. |
 
 ## Teams
 
