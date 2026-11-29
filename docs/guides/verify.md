@@ -59,7 +59,7 @@ python scripts/a2a_call.py --target claims.acme.137.6022.eth --message hi \
 | `/.well-known/6022` returns `404` | Finish the **Details** step on **Identity**: the documents appear once a draft is saved. |
 | The documents show `localhost` or an old domain | Set `AGENT_IDENTITY__RUNTIME_URL` to the public address and restart. |
 | A2A returns `402` with nothing to sign | Add a public rule ([Prices and budgets](../agent/payments.md)). With a public rule, a `402` is normal: call it with `a2a_call.py` as above. |
-| A2A returns `502` | Configure a [model](../agent/models.md) and test it in Playground. |
+| A2A error `-32603` | Configure a [model](../agent/models.md) and test it in Playground. |
 
 </Runtime>
 <Runtime value="skills">

@@ -20,13 +20,13 @@ When a transcript grows past `token.max_tokens_per_request` (default `100000`), 
 
 ## Who can reach a session
 
-A session belongs to the wallet that created it. If another caller sends the same `contextId`, they get their own separate session under that label, so they never see yours and can't tell it exists. In the console, the owner sees every session.
+A session belongs to the wallet that created it. If another caller sends the same `contextId`, the call is refused (A2A error `-32602`, `409` on `/api/responses`), so they never see your transcript. The owner can open and continue every session.
 
-The agent can look through sessions with its memory tools (on by default), but it only sees the sessions of the current caller. When a request mentions something discussed before, the agent can list those sessions and tell the caller which one fits. The caller then continues with that session's id. No tool loads another session's transcript into the current one.
+The agent can look through sessions with its memory tools (on by default), but it only sees the sessions of the current caller (all of them for the owner). When a request mentions something discussed before, the agent can list those sessions and tell the caller which one fits. The caller then continues with that session's id. No tool loads another session's transcript into the current one.
 
 Good names help: put the customer number, the ticket or the contract in the name. Still, keep personal data out of session names. On a public agent, turn the memory tools off in [Tools](./tools.md) if it doesn't need them.
 
-In **Playground**, a message you send in a customer's session goes to your own session with the same label. You can read the customer's transcript there, but the agent doesn't see it.
+In **Playground**, a message you send in a customer's session continues that session: the agent reads the customer's transcript, and your turn stays in it. Click **New chat** to test without touching it.
 
 ## Give it context in advance
 
