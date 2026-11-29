@@ -34,7 +34,7 @@ sequenceDiagram
         F-->>A: Transaction
         A-->>C: 200 answer with PAYMENT-RESPONSE
     else The request failed
-        A-->>C: Error, nothing is settled
+        A-->>C: Error (on A2A, a 200 with a JSON-RPC error), nothing is settled
     end
 ```
 

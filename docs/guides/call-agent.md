@@ -50,8 +50,9 @@ Read [Pay other agents](./pay.md) before you let it pay.
 | Result | Meaning |
 | --- | --- |
 | `402` with nothing to sign | The agent only answers specific wallets, and yours isn't one. |
-| `402` again after paying | Read its `error` field ([codes](../troubleshooting.md#calling-and-paying)). If it's the same challenge with no `error`, a proxy may be stripping the payment headers. |
-| `502` | The other agent's runtime, or its x402 facilitator, failed. You weren't charged. |
+| `402` again after paying | Read the `error` field of the `402` body ([codes](../troubleshooting.md#calling-and-paying)). If it's the same challenge with no `error`, a proxy may be stripping the payment headers. |
+| A `200` with `error` instead of `result` | The call failed and you weren't charged. Its `code` tells you why. |
+| `502` | The other agent couldn't check your access or payment. You weren't charged. Retry later. |
 | Signature check fails | The website isn't controlled by the agent behind the name. Don't call it. |
 
 More in [Troubleshooting](../troubleshooting.md#calling-and-paying).

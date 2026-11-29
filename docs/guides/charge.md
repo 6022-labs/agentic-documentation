@@ -47,6 +47,7 @@ For a 6022 Agent, call it without paying. You should get a `402` listing your pu
 ```bash
 curl -si -X POST https://claims.example.com/api/a2a \
   -H 'Content-Type: application/json' \
+  -H 'A2A-Version: 1.0' \
   -d '{"jsonrpc":"2.0","id":"1","method":"SendMessage","params":{"message":{"messageId":"1","role":"ROLE_USER","parts":[{"text":"hi"}]}}}' \
   | grep -i '^HTTP\|^payment-required'
 ```

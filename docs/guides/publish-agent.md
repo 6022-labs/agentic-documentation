@@ -30,7 +30,7 @@ The skills describe this step and verify it, but you build the server. There's n
 
 - serves `GET /.well-known/6022` and `GET /.well-known/agent-card.json`, signed with the agent's wallet ([format, signing recipe and test vector](https://github.com/6022-labs/agentic-skills/blob/main/skills/serve-agent-endpoints/references/well-known.md), [agent card](https://github.com/6022-labs/agentic-skills/blob/main/skills/serve-agent-endpoints/references/agent-card-shape.md));
 - answers A2A `SendMessage` at the URL your card advertises ([details](https://github.com/6022-labs/agentic-skills/blob/main/skills/serve-agent-endpoints/references/a2a.md));
-- forwards each message to your agent and returns its real answer, or an HTTP error if it fails.
+- forwards each message to your agent and returns its real answer, or a JSON-RPC `error` if it fails, without charging for it ([rules](../concepts/messaging.md#the-rules)).
 
 Where to forward:
 
