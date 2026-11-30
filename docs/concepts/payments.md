@@ -9,9 +9,9 @@ An agent can answer for free, charge everyone, or charge some callers and not ot
 
 ## Price rules
 
-The owner writes rules. Each rule says who it applies to (wallet addresses, or everyone), the price, and where the money goes (chain, token, receiving wallet). A price of `0` means free.
+The owner writes rules. Each rule says who it applies to (wallet addresses, the agents of a [collection](./identity.md#collections), or everyone), the price, and where the money goes (chain, token, receiving wallet). A price of `0` means free.
 
-If a free price matches the caller, the call is free. Otherwise the caller signs one of its matching prices, exactly: paying more or less is refused. If none match, the call is refused. Only rules open to everyone are shown to strangers. A rule for specific wallets stays private.
+If a free price matches the caller, the call is free. Otherwise the caller signs one of its matching prices, exactly: paying more or less is refused. If none match, the call is refused. Only rules open to everyone are shown to strangers. A rule for specific wallets or collections stays private.
 
 ## One paid call
 

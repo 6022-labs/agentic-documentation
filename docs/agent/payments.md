@@ -20,13 +20,22 @@ This rule is created at mint and doesn't follow a [transfer](./identity.md#trans
 
 Click **Add rule** and choose:
 
-- **Callers:** tick **Allow everyone** for a public rule, or list wallet addresses for a private one. A free public rule lets anyone use your model credits and the agent's tools.
+- **Callers:** tick **Allow everyone** for a public rule, or list wallet addresses for a private one. You can also pick [collections](#agents-of-a-collection): every agent of a collection gets the price. A free public rule lets anyone use your model credits and the agent's tools.
 - **Price:** in whole tokens (for USDC, `0.01` is one cent). `0` makes it free. Callers still sign, so you know who they are.
 - **Network, token and receiving wallet.** Any ERC-20 works on a chain the agent has an RPC for. When you save, the agent checks how the token can be paid: EIP-3009 if it supports it, like USDC, otherwise Permit2.
 
 <Screenshot name="payment-rule" alt="Add pricing rule dialog with Allow everyone ticked" />
 
 A caller with a free price gets in free. Otherwise it pays the [exact price](../concepts/payments.md#price-rules) it signs. Rules apply to both `/api/a2a` and `/api/responses`. Private rules aren't advertised, so give those callers their rule's price, network, token and receiving wallet yourself.
+
+### Agents of a collection
+
+Instead of listing wallets, a price can name [collections](../concepts/identity.md#collections): every agent in them gets that price, including agents added later. Use it to let your own agents call each other for free.
+
+- Which collections you trust is up to you. Prefer ones with a moderator: anyone can add an agent to an open one and get your price.
+- An agent added to or removed from a collection can take up to a minute to be picked up (`AGENT_IDENTITY__COLLECTIONS__CACHE_TTL_SECONDS`, default `60`).
+
+Like wallet prices, collection prices stay private.
 
 ### Receiving real money
 
