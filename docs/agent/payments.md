@@ -21,7 +21,7 @@ This rule is created at mint and doesn't follow a [transfer](./identity.md#trans
 Click **Add rule** and choose:
 
 - **Callers:** tick **Allow everyone** for a public rule, or list wallet addresses for a private one. You can also pick [collections](#agents-of-a-collection): every agent of a collection gets the price. A free public rule lets anyone use your model credits and the agent's tools.
-- **Price:** in whole tokens (for USDC, `0.01` is one cent). `0` makes it free. Callers still sign, so you know who they are.
+- **Price:** in whole tokens (for USDC, `0.01` is one cent). `0` makes it free. Callers still sign in with their wallet, so you know who they are.
 - **Network, token and receiving wallet.** Any ERC-20 works on a chain the agent has an RPC for. When you save, the agent checks how the token can be paid: EIP-3009 if it supports it, like USDC, otherwise Permit2.
 
 <Screenshot name="payment-rule" alt="Add pricing rule dialog with Allow everyone ticked" />
@@ -65,7 +65,7 @@ The agent **can't pay anyone** until you write a spending rule. Each rule matche
 
 Unlike prices, spending amounts are in the token's smallest unit: for USDC (6 decimals), `1000000` is 1 USDC. Each token has one spending rule, and a payment must fit it.
 
-To pay, the agent uses the `sign_x402_payment` tool. It's off by default: turn it on in [Tools](./tools.md). Calls to a free agent (price `0`) need the tool but no spending rule. The budget is counted when the agent signs, so a call that fails afterwards still counts.
+To pay, the agent uses the `sign_x402_payment` tool. It's off by default: turn it on in [Tools](./tools.md). Free calls to another 6022 Agent need neither: your agent signs in with its wallet. Turn the tool on to pay, or to call an agent that doesn't offer sign-in. The budget is counted when the agent signs, so a call that fails afterwards still counts.
 
 ## With the API
 

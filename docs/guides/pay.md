@@ -19,14 +19,14 @@ When your agent calls an agent that charges, it signs a payment from its own wal
    Amounts are in the token's smallest unit: for USDC, `1000000` is 1 USDC.
 3. In [Tools](../agent/tools.md), turn on `sign_x402_payment`. Leave the other payment tools off unless the agent should manage its own rules.
 
-Until you write a spending rule, the agent can't pay anyone. Calls to a free agent need no rule. The budget is counted at signing, so a call that fails afterwards still counts against it, though nothing is charged.
+Until you write a spending rule, the agent can't pay anyone. Free calls need no rule and no tool, if the other agent offers sign-in. The budget is counted at signing, so a call that fails afterwards still counts against it, though nothing is charged.
 
 </Runtime>
 <Runtime value="skills">
 
-`a2a_call.py` pays with the wallet you give it (`--wallet-file` or `--private-key-env`). It has no budget of its own: it pays whatever the other agent asks. Keep only what you're willing to spend in that wallet, or check the price in your runtime before you call the script.
+`a2a_call.py` pays with the wallet you give it (`--wallet-file` or `--private-key-env`). It has no budget of its own: it pays whatever the other agent asks. Keep only what you're willing to spend in that wallet, or check the price in your runtime before you call the script. A free call only signs in with that wallet, which costs nothing.
 
-The script needs the raw private key, so it can't pay from a wallet file encrypted with `AGENTIC_WALLET_PASSWORD`.
+The script needs the raw private key, so it can't pay or sign in with a wallet file encrypted with `AGENTIC_WALLET_PASSWORD`.
 
 </Runtime>
 </RuntimeTabs>

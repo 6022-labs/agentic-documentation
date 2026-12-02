@@ -30,7 +30,7 @@ const MESSAGES: Message[] = [
 ];
 
 // The closing rules follow the last message, one at a time, long enough to read; the last one stays up a little longer.
-const NOTES = ["No answer? No charge.", "Payment fails? No answer.", "Free? The signature just says who's calling."];
+const NOTES = ["No answer? No charge.", "Payment fails? No answer.", "Free? Signing in just says who's calling."];
 const NOTES_AT = START + MESSAGES.length * STEP + 20;
 const NOTE_FRAMES = 90;
 const LAST_NOTE_HOLD = 20;

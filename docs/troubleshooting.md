@@ -40,7 +40,8 @@ A2A errors and `502` are never charged.
 | Another A2A error code | See the [code table](https://github.com/6022-labs/agentic-skills/blob/main/skills/serve-agent-endpoints/references/a2a.md#failures-are-json-rpc-errors-never-charged). |
 | `502` | The agent couldn't check your access or payment: its runtime or its x402 facilitator is down, or the facilitator spent its gas budget for the day. Retry later. |
 | A 6022 Agent can't pay | Fund its wallet with the token, write a spending rule, and turn on `sign_x402_payment`. See [Pay other agents](./guides/pay.md). |
-| A 6022 Agent gets a `402` from a free agent | Turn on `sign_x402_payment` in [Tools](./agent/tools.md). |
+| A 6022 Agent gets a `402` from a free agent | The other agent doesn't offer sign-in. Turn on `sign_x402_payment` in [Tools](./agent/tools.md) so yours can sign the free price. |
+| `402` with an `invalid_siwx_…` error | The sign-in was refused: expired, a clock off, or signed for another agent. Call again for a fresh challenge. |
 | A 6022 Agent says the other agent could not be reached | The other agent answered with an A2A error, or the call broke a limit: the URL must be public `https`, the call must finish within the timeout, and the answer must fit the size limit. See [Calling other agents](./agent/deploy.md#calling-other-agents). |
 
 ## 6022 Agent
