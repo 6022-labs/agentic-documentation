@@ -46,7 +46,7 @@ PAYMENT__RECEIVE__FACILITATORS__137__BASE_URL=https://x402.polygon.technology
 PAYMENT__RECEIVE__FACILITATORS__80002__BASE_URL=https://x402-amoy.polygon.technology
 ```
 
-`PAYMENT__RECEIVE__FACILITATORS__<chainId>__MAX_TIMEOUT_SECONDS` (default `60`) caps how long a caller's signature may stay valid.
+`PAYMENT__RECEIVE__FACILITATORS__<chainId>__MAX_TIMEOUT_SECONDS` caps how long a caller's signature may stay valid. It defaults to the agent's longest turn (`INFERENCE_LOOP__MAX_DURATION_SECONDS`, `300`) plus 90 seconds, because a paid call settles after the turn. Set it lower and a long paid turn fails with `settlement_failed`.
 
 [Deployments](../deployments.md#x402-facilitators) lists each chain's x402 facilitators. 6022's only settles payments to an agent's [wallet addresses](../concepts/identity.md#what-an-identity-is-made-of).
 
