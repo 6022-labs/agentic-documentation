@@ -53,7 +53,7 @@ The headers carry base64 JSON. A decoded challenge looks like this:
       "amount": "10000",
       "asset": "0xTokenAddress",
       "payTo": "0xReceivingWallet",
-      "maxTimeoutSeconds": 60,
+      "maxTimeoutSeconds": 390,
       "extra": { "assetTransferMethod": "eip3009", "name": "USD Coin", "version": "2" }
     }
   ]
@@ -78,7 +78,7 @@ A payment without `accepted` gets `malformed_payment_signature`.
 - **No answer, no charge.** A failed request is never settled. If settlement fails, the answer is withheld.
 - **The signature is the caller's identity.** The agent knows who is calling from the wallet that signed, not from anything written in the request.
 - **Free calls are signed too.** Once an agent has rules, every caller signs, even for a price of `0`, unless it's signed in to the agent and a free price covers its wallet. No money moves, but the agent knows who called.
-- **Every signature works once,** free ones included, and must expire within the challenge's `maxTimeoutSeconds` (60 by default). If the request isn't served, the signature can be retried.
+- **Every signature works once,** free ones included, and must expire within the challenge's `maxTimeoutSeconds` (390 by default: the agent's longest turn plus time to settle). If the request isn't served, the signature can be retried.
 
 ## Paying other agents
 
