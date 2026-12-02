@@ -89,7 +89,7 @@ By default, the agent calls other agents only on public `https` addresses. These
 | `A2A__CARD_TIMEOUT_SECONDS` | `10` | How long reading the other agent's card may take. |
 | `A2A__MAX_RESPONSE_BYTES` | `65536` | The largest answer the agent reads. A larger one fails the call. |
 | `PAYMENT__SPEND__VALIDITY_SECONDS` | `300` | How long the agent's signature for a paid call stays valid, at most the other agent's `maxTimeoutSeconds`. |
-| `PAYMENT__SPEND__FREE_VALIDITY_SECONDS` | `60` | How long the agent's signature for a free call stays valid. |
+| `PAYMENT__SPEND__FREE_VALIDITY_SECONDS` | `60` | How long the agent's signature for a free call stays valid, for agents that don't offer sign-in. |
 
 ## Before you share it
 

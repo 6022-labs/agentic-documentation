@@ -56,7 +56,21 @@ The headers carry base64 JSON. A decoded challenge looks like this:
       "maxTimeoutSeconds": 390,
       "extra": { "assetTransferMethod": "eip3009", "name": "USD Coin", "version": "2" }
     }
-  ]
+  ],
+  "extensions": {
+    "sign-in-with-x": {
+      "info": {
+        "domain": "claims.example.com",
+        "uri": "https://claims.example.com/api/a2a",
+        "version": "1",
+        "nonce": "3f9c…",
+        "issuedAt": "2026-12-01T10:00:00Z",
+        "expirationTime": "2026-12-01T10:05:00Z",
+        "statement": "Sign in to call this agent"
+      },
+      "supportedChains": [{ "chainId": "eip155:137", "type": "eip191" }]
+    }
+  }
 }
 ```
 
@@ -73,12 +87,18 @@ The caller answers with a decoded `PAYMENT-SIGNATURE` like this, where `accepted
 
 A payment without `accepted` gets `malformed_payment_signature`.
 
+## Signing in
+
+When the agent has an RPC for at least one chain, every `402` also offers [Sign-In-With-X](https://docs.x402.org/extensions/sign-in-with-x) on those chains (`supportedChains`). To get in through a free price without signing a payment, the caller signs the `info` as an EIP-4361 message with `personal_sign`. It then repeats the request with a `SIGN-IN-WITH-X` header: base64 JSON of the `info`, the caller's `address`, a `chainId` and `type` from `supportedChains`, and the `signature`.
+
+A sign-in only identifies the caller. A paid price still needs a `PAYMENT-SIGNATURE`. A refused sign-in answers `402` with an `invalid_siwx_…` error.
+
 ## Three guarantees
 
 - **No answer, no charge.** A failed request is never settled. If settlement fails, the answer is withheld.
 - **The signature is the caller's identity.** The agent knows who is calling from the wallet that signed, not from anything written in the request.
-- **Free calls are signed too.** Once an agent has rules, every caller signs, even for a price of `0`, unless it's signed in to the agent and a free price covers its wallet. No money moves, but the agent knows who called.
-- **Every signature works once,** free ones included, and must expire within the challenge's `maxTimeoutSeconds` (390 by default: the agent's longest turn plus time to settle). If the request isn't served, the signature can be retried.
+- **Free calls still identify the caller.** Once an agent has rules, even a free caller [signs in](#signing-in) or signs the `0` price. No money moves, but the agent knows who called.
+- **Every signature or sign-in works once,** free ones included. A payment signature must expire within the challenge's `maxTimeoutSeconds` (390 by default: the agent's longest turn plus time to settle), a sign-in within 5 minutes. A reused one gets `payment_signature_already_used`. If the request isn't served, retry it.
 
 ## Paying other agents
 
