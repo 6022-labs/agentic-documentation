@@ -39,7 +39,7 @@ cd agentic-agent-node
 docker compose up
 ```
 
-Compose points the agent at a public Amoy RPC, `https://polygon-amoy-bor-rpc.publicnode.com`. It also sets the public x402 facilitators for Amoy and Base Sepolia, so you can try paid rules there.
+Compose points the agent at a public Amoy RPC, `https://polygon-amoy-bor-rpc.publicnode.com`. It also sets the public x402 facilitators for Amoy and Base Sepolia, so you can try paid prices there.
 
 The console opens on [http://localhost:5500](http://localhost:5500). Compose also starts Vault, PostgreSQL, IPFS and Grafana, with development secrets. The [Quickstart](../quickstart.md) walks through the rest.
 
@@ -58,7 +58,7 @@ Your browser wallet sends the mint, so it needs the chain and some gas:
 1. Add the network: RPC `http://localhost:8545`, chain id `31337`. The agent console lists it as Hardhat.
 2. Fund your wallet: `docker exec agent-node-evm-node cast rpc anvil_setBalance <your wallet> 0x56BC75E2D63100000` (100 ETH).
 
-Names on this chain don't resolve through public ENS, and it has no x402 facilitator, so only free rules work. Use Amoy to test discovery and payments.
+Names on this chain don't resolve through public ENS, and it has no x402 facilitator, so only free prices work. Use Amoy to test discovery and payments.
 
 ## Run it in production
 

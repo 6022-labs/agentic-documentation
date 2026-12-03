@@ -11,15 +11,14 @@ When your agent calls an agent that charges, it signs a payment from its own wal
 <Runtime value="agent-node">
 
 1. Send the token to the agent's wallet. Its address is on the **Identity** page. If the token doesn't support EIP-3009 (USDC does), also send a little of the chain's gas token: the agent approves Permit2 once, before its first payment.
-2. On **Payments**, under **Spending policy**, add a spending rule:
-   - pick the network, the token and the receiving wallets it may pay;
-   - set a maximum per payment;
-   - if you want, set a budget per period, in seconds (`86400` is a day).
+2. On **Payments**, under **Spend policy**:
+   - add the wallets it may pay under **Payees**;
+   - click **Add spend rule**, pick the network and the token, and set a cap per payment, a budget per period, or both. The one-day budget row starts empty: fill it in or remove it.
 
-   Amounts are in the token's smallest unit: for USDC, `1000000` is 1 USDC.
+   Amounts are in whole tokens: for USDC, `1` is 1 USDC.
 3. In [Tools](../agent/tools.md), turn on `sign_x402_payment`. Leave the other payment tools off unless the agent should manage its own rules.
 
-Until you write a spending rule, the agent can't pay anyone. Free calls need no rule and no tool, if the other agent offers sign-in. The budget is counted at signing, so a call that fails afterwards still counts against it, though nothing is charged.
+Until it has a payee and a spend rule, the agent can't pay anyone. Free calls need no payee, spend rule or tool, if the other agent offers sign-in. The budget is counted at signing, so a call that fails afterwards still counts against it, though nothing is charged.
 
 </Runtime>
 <Runtime value="skills">
