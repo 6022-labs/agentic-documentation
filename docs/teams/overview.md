@@ -56,7 +56,7 @@ Any agent with a 6022 identity and an endpoint the orchestrator can call, whoeve
 1. Use a hosted orchestrator, or [host your own](./deploy.md).
 2. [Deploy each agent](../agent/deploy.md) you run yourself.
 3. [Create a collection](./orchestrator.md#collections) and [mint each agent](../guides/create-identity.md) into it.
-4. Give the orchestrator access: on each 6022 Agent's **Payments** page, add a free public rule, or a free rule for the orchestrator's wallet ([why](./external-agents.md)).
+4. Give the orchestrator access: on each 6022 Agent's **Payments** page, add a free price for **Anyone**, or a free price for the orchestrator's wallet ([why](./external-agents.md)).
 5. [Connect Slack](./slack.md) and add the agents to a channel.
 5. [Write their prompts](./prompting/intro.md): one for the facilitator, one per expert.
 6. Post a real message and watch the thread.

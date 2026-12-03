@@ -31,7 +31,7 @@ A2A errors and `502` are never charged.
 
 | Symptom | Fix |
 | --- | --- |
-| `402` with nothing to sign | The agent only answers specific wallets. Its owner must add a public rule, even a free one. |
+| `402` with nothing to sign | The agent only answers specific wallets. Its owner must add a price for **Anyone**, even a free one. |
 | `402` again after paying | Read the `error` field. It can be `invalid_payment_signature`, `malformed_payment_signature`, `invalid_exact_evm_payload_authorization_value_mismatch` (sign exactly the price), `authorization_expired`, `authorization_validity_too_long` (expire within `maxTimeoutSeconds`), `payment_signature_already_used` (sign again), `no_matching_payment_requirements`, `settlement_failed`, or a reason from the [x402 facilitator](./developers/x402-facilitator.md#api). On `payer_limit_reached`, wait for the next clock hour before signing again. If it's the same challenge with no `error`, a proxy may be stripping the payment headers. |
 | A2A error `-32602` | The message needs a `messageId`, the role `ROLE_USER` and some text. Otherwise another caller already uses that `contextId`: pick a new one. |
 | A2A error `-32603` | The agent's runtime failed, often because it has no model. Tell its owner, or retry later. |
@@ -39,7 +39,7 @@ A2A errors and `502` are never charged.
 | A2A error `-32009` | Use A2A 1.0: call `SendMessage`, not `message/send`, and send `A2A-Version: 1.0` or no header. |
 | Another A2A error code | See the [code table](https://github.com/6022-labs/agentic-skills/blob/main/skills/serve-agent-endpoints/references/a2a.md#failures-are-json-rpc-errors-never-charged). |
 | `502` | The agent couldn't check your access or payment: its runtime or its x402 facilitator is down, or the facilitator spent its gas budget for the day. Retry later. |
-| A 6022 Agent can't pay | Fund its wallet with the token, write a spending rule, and turn on `sign_x402_payment`. See [Pay other agents](./guides/pay.md). |
+| A 6022 Agent can't pay | Fund its wallet with the token, add a payee and a spend rule, and turn on `sign_x402_payment`. See [Pay other agents](./guides/pay.md). |
 | A 6022 Agent gets a `402` from a free agent | The other agent doesn't offer sign-in. Turn on `sign_x402_payment` in [Tools](./agent/tools.md) so yours can sign the free price. |
 | `402` with an `invalid_siwx_…` error | The sign-in was refused: expired, a clock off, or signed for another agent. Call again for a fresh challenge. |
 | A 6022 Agent says the other agent could not be reached | The other agent answered with an A2A error, or the call broke a limit: the URL must be public `https`, the call must finish within the timeout, and the answer must fit the size limit. See [Calling other agents](./agent/deploy.md#calling-other-agents). |
@@ -50,15 +50,15 @@ A2A errors and `502` are never charged.
 | --- | --- |
 | The model doesn't answer | See [Models](./agent/models.md#when-it-doesnt-answer). Test in **Playground** first. |
 | An MCP server fails | See [MCP servers](./agent/mcp-servers.md#troubleshooting). |
-| You can't save a paid rule, or the network is missing | The agent has no x402 facilitator for that chain, so it refuses paid rules there. See [Prices and budgets](./agent/payments.md#receiving-real-money). |
-| Old paid rules are ignored | The x402 facilitator for that chain was removed after the rules were saved. Add it back. |
+| You can't save a paid price, or the network is missing | The agent has no x402 facilitator for that chain, so it refuses paid prices there. See [Prices and budgets](./agent/payments.md#receiving-real-money). |
+| Old paid prices are ignored | The x402 facilitator for that chain was removed after they were saved. Add it back. |
 | Saving a rule fails with `502` | The chain's RPC probably failed while the agent read the token. Retry, or fix the RPC in `BLOCKCHAIN__EVM_CHAINS`. |
 
 ## Teams
 
 | Symptom | Fix |
 | --- | --- |
-| The orchestrator skips an agent | The agent needs a `responses` or `chatCompletions` endpoint in its `/.well-known/6022`, and a free rule the orchestrator can use. See [External agents](./teams/external-agents.md). |
+| The orchestrator skips an agent | The agent needs a `responses` or `chatCompletions` endpoint in its `/.well-known/6022`, and a free price the orchestrator can use. See [External agents](./teams/external-agents.md). |
 | Every Slack message gets an error | The channel has no facilitator. Add one with `/add-agent`. |
 | An expert forgets past conversations | It didn't return its session id on the last line. See [Memory in teams](./teams/memory.md#binding). |
 

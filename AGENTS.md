@@ -106,6 +106,7 @@ Page excerpts in `llms.txt` are taken from the `description` frontmatter field w
 - Diagrams: use Mermaid code blocks (```mermaid), not images: they stay readable as text in `llms.txt` for agents. Use them for flows and structures (sequence diagrams for exchanges, flowcharts for architecture). Keep labels short, avoid `#` and `"` inside sequence messages.
 - Videos: Remotion sources in `videos/` (own `package.json`), renders in `static/video/`, embedded with `<Video name="…" caption="…" />`. See `videos/README.md`.
 - Assets: place under `static/` and reference as `/img/...` etc.
+- Screenshots: `<Screenshot name="…" />` shows `static/img/agent/<name>-light.png` and `-dark.png`, 1600×1000. Capture them with `node scripts/console-screenshots.mjs [shot …]` (Chrome and Node 22+, no dependency) and add a new shot to its `SHOTS` table. See [Screenshots](#screenshots).
 - Do not introduce mixed package managers. Keep one lockfile per npm project (the site, and `videos/`).
 
 ## Links to canonical config
@@ -114,3 +115,34 @@ Page excerpts in `llms.txt` are taken from the `description` frontmatter field w
 - Scripts and versions: [package.json](package.json)
 - Human quickstart, deployment and Docker: [README.md](README.md)
 - Docker image definition: [Dockerfile](Dockerfile)
+
+## Screenshots
+
+The script signs in to a local 6022 Agent console and captures each shot in light and dark. The console only opens for the owner of a minted identity, so fake one on a local stack:
+
+1. In `agentic-agent-node`, start the stack with the local chain: `docker compose -f docker-compose.yml -f docker-compose.local-chain.yml up -d --build`.
+2. Plant a stub collection whose `ownerOf` returns Anvil's dev account #0 (`0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266`), the wallet the script signs in with:
+
+   ```bash
+   docker exec agent-node-evm-node cast rpc --rpc-url http://127.0.0.1:8545 anvil_setCode \
+     0x0000000000000000000000000000000000006022 \
+     0x73f39fd6e51aad88f6f4ce6ab8827279cfffb9226660005260206000f3
+   ```
+
+3. Mark the agent as minted on that collection:
+
+   ```bash
+   docker exec agent-node-db psql -U postgres -c "
+     update agents set chain_id='31337', collection_token_id=1,
+       collection_address='0x0000000000000000000000000000000000006022',
+       owner='0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266', creator='0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266',
+       name='claims', ens_domain='claims.acme-support.80002.6022.eth';
+     insert into agent_registration_states (id, agent_id, mint_status, mint_chain_id, minted_at, ens_registry_status, created_at, updated_at)
+       select gen_random_uuid()::text, id, 'confirmed', 31337, now(), 'confirmed', now(), now() from agents
+       on conflict (agent_id) do update set mint_status='confirmed';"
+   ```
+
+4. Set up what the shots show through the console or the API (rules, connections, sessions), or let a shot seed its own data with `setup` and remove it with `teardown`, as `payments` does. The seeded receive rule lands on chain 31337: move it to Polygon Amoy and $6022 with `update payment_receive_rule_x402_configs set network='eip155:80002', asset='0x26adaf578361953e8f1ac86d3e4ca153493af5cb', asset_transfer_method='permit2', eip712_name='', eip712_version='';`.
+5. Run `node scripts/console-screenshots.mjs` (or name the shots to retake). `CONSOLE_URL`, `CHROME_PATH`, `SIGNER_KEY` and `EVM_CONTAINER` override the defaults.
+
+The stub only answers `ownerOf`, so the runtime logs `agent identity sync failed` warnings: harmless. Keep the Anvil overlay on every `up`, or sign-in fails. `docker compose … down -v` wipes the fake identity.
