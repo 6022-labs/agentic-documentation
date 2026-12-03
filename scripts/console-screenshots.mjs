@@ -80,7 +80,7 @@ const SHOTS = {
         "Small $6022 payments",
       );
       await page.fill('input[placeholder="Optional"]', "1");
-      await page.fill('input[placeholder="10"]', "10");
+      await page.fill('input[placeholder="Amount"]', "10");
     },
   },
 };
