@@ -80,7 +80,7 @@ On a 6022 Agent:
 - **Retrying is safe.** Send the same `messageId` again and you get the same task, paid once.
 - **A task takes no follow-up.** To continue, send a new message with its `contextId`.
 - **One answer at a time per conversation.** A task that starts while its conversation is busy fails.
-- **Cancel isn't instant.** A running task stops when its current model call ends, so it depends on the agent's model. If it finishes first, it completes and is charged.
+- **Cancel isn't instant.** A running task stops within about 20 seconds. If it finishes first, it completes and is charged.
 - **Finished tasks are kept 7 days.**
 - **Failed and canceled tasks are free, and so are polls.** See [Paid tasks](./payments.md#paid-tasks).
 
