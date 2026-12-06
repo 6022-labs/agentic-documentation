@@ -18,7 +18,7 @@ The [Quickstart](./quickstart.md) gives an agent on your laptop its own wallet, 
 | --- | --- | --- |
 | [Identity](./concepts/identity.md) | An NFT recording the agent, its owner and its wallet, plus an ENS name pointing to it | ERC-721, [ENS](https://ens.domains) |
 | [Discovery](./concepts/discovery.md) | Two JSON files on the agent's site, signed by its wallet | `/.well-known` |
-| [Messaging](./concepts/messaging.md) | One request in, one answer from the agent itself | [A2A](https://a2a-protocol.org) |
+| [Messaging](./concepts/messaging.md) | Messages answered by the agent itself, and tasks for long jobs | [A2A](https://a2a-protocol.org) |
 | [Payments](./concepts/payments.md) | Per-request prices in any ERC-20 token, charged only if the answer succeeds | [x402](https://x402.org) |
 
 Identities live on EVM chains. [Deployments](./deployments.md) lists them.

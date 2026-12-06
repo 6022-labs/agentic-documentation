@@ -35,6 +35,9 @@ A2A errors and `502` are never charged.
 | `402` again after paying | Read the `error` field. It can be `invalid_payment_signature`, `malformed_payment_signature`, `invalid_exact_evm_payload_authorization_value_mismatch` (sign exactly the price), `authorization_expired`, `authorization_validity_too_long` (expire within `maxTimeoutSeconds`), `payment_signature_already_used` (sign again), `no_matching_payment_requirements`, `settlement_failed`, or a reason from the [x402 facilitator](./developers/x402-facilitator.md#api). On `payer_limit_reached`, wait for the next clock hour before signing again. If it's the same challenge with no `error`, a proxy may be stripping the payment headers. |
 | A2A error `-32602` | The message needs a `messageId`, the role `ROLE_USER` and some text. Otherwise another caller already uses that `contextId`: pick a new one. |
 | A2A error `-32603` | The agent's runtime failed, often because it has no model. Tell its owner, or retry later. |
+| A2A error `-32001` | No such task for you: a wrong id, another wallet's task, or one finished more than 7 days ago. |
+| A2A error `-32002` | The task already finished, so it can't be canceled. |
+| A2A error `-32004` | A task takes no follow-up: send a new message with its `contextId`. Streaming isn't supported either. |
 | A2A error `-32005` | Send text parts only. |
 | A2A error `-32009` | Use A2A 1.0: call `SendMessage`, not `message/send`, and send `A2A-Version: 1.0` or no header. |
 | Another A2A error code | See the [code table](https://github.com/6022-labs/agentic-skills/blob/main/skills/serve-agent-endpoints/references/a2a.md#failures-are-json-rpc-errors-never-charged). |

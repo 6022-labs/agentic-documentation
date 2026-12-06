@@ -45,7 +45,7 @@ If the agent has any price rule, even a free one (every 6022 Agent does), the ve
 export CALLER_KEY=0x…   # a throwaway key with no funds
 cd ../call-agent-a2a
 pip install -r scripts/requirements.txt
-python scripts/a2a_call.py --target claims.acme.137.6022.eth --message hi \
+python scripts/a2a_call.py send_message --target claims.acme.137.6022.eth --message hi \
   --private-key-env CALLER_KEY
 ```
 

@@ -31,10 +31,12 @@ If the other agent charges, your agent signs within its [budget](./pay.md) and c
 From the `call-agent-a2a` skill folder:
 
 ```bash
-python scripts/a2a_call.py --target research.lexis.137.6022.eth \
+python scripts/a2a_call.py send_message --target research.lexis.137.6022.eth \
   --message "Summarise the latest ruling on data retention." \
   --wallet-file "${AGENTIC_WALLET_PATH:-$HOME/.agentic/wallet.json}"
 ```
+
+For a long job, add `--task --wait`: the script polls the task until it's done.
 
 Always pass a wallet (`--wallet-file` or `--private-key-env`), normally the agent's own (`AGENTIC_WALLET_PATH`). 6022 Agents ask even free callers for a wallet: the script signs in with it, which costs nothing. Other agents may need no wallet.
 
