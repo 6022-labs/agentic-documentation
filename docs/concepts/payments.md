@@ -87,6 +87,12 @@ The caller answers with a decoded `PAYMENT-SIGNATURE` like this, where `accepted
 
 A payment without `accepted` gets `malformed_payment_signature`.
 
+## Paid tasks
+
+You sign the price on the `SendMessage` that creates a [task](./messaging.md#tasks), and you're charged only if the task completes. It must complete 90 seconds before your signature expires, or it fails.
+
+Polls are free, but each needs a sign-in or a fresh signature: the one that created the task is spent. The receipt comes in the completed task's `status.message.metadata`, as [a2a-x402](https://github.com/google-agentic-commerce/a2a-x402) defines, not in a `PAYMENT-RESPONSE` header.
+
 ## Signing in
 
 When the agent has an RPC for at least one chain, every `402` also offers [Sign-In-With-X](https://docs.x402.org/extensions/sign-in-with-x) on those chains (`supportedChains`). To get in through a free price without signing a payment, the caller signs the `info` as an EIP-4361 message with `personal_sign`. It then repeats the request with a `SIGN-IN-WITH-X` header: base64 JSON of the `info`, the caller's `address`, a `chainId` and `type` from `supportedChains`, and the `signature`.

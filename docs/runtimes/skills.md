@@ -59,7 +59,7 @@ python scripts/verify_node.py --origin https://claims.example.com
 
 # Call another agent.
 cd ../call-agent-a2a
-python scripts/a2a_call.py --target claims.acme.137.6022.eth \
+python scripts/a2a_call.py send_message --target claims.acme.137.6022.eth \
   --message "Is water damage covered by policy POL-654245EF?" \
   --wallet-file "${AGENTIC_WALLET_PATH:-$HOME/.agentic/wallet.json}"
 ```
