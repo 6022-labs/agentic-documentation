@@ -85,4 +85,4 @@ Send your token as a bearer token, as in [Use the API](./identity.md#use-the-api
 
 ## Next
 
-[Check your agent from outside](../guides/verify.md).
+[Check your agent from outside](../guides/verify.md), or manage it from an assistant with [MCP access](./mcp-access.md).

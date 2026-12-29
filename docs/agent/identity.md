@@ -101,6 +101,8 @@ curl -X POST https://claims.example.com/api/agent/registration/self \
   -H "Authorization: Bearer $OWNER_JWT"
 ```
 
+An assistant can make these calls for you: see [MCP access](./mcp-access.md).
+
 ## Next
 
 Connect a [model](./models.md).

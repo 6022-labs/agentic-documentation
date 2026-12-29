@@ -45,6 +45,7 @@ const sidebars: SidebarsConfig = {
             "agent/mcp-servers",
             "agent/memory",
             "agent/payments",
+            "agent/mcp-access",
           ],
         },
         "runtimes/hermes",
