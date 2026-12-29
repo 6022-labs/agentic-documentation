@@ -18,7 +18,7 @@ The agent must be [minted](./identity.md) first.
 1. On **Access**, click **Add**.
 2. Choose **A wallet** for a person, and enter its address. Choose **An API key** for a script or an assistant.
 3. Give it a name you will recognize.
-4. To make it temporary, set **Expires after** to the last day it should work. You can't change that date later. Leave it empty for access that never expires.
+4. To make it temporary, set **Expires after** to a number of days, counted from now. You can't change it later. Leave it empty for access that never expires.
 5. Set its [permissions](#permissions), then click **Create**.
 
 A wallet can sign in to the console right away. It only sees the pages it can read, plus **Playground**. To chat there for free, it also needs a [free price](./payments.md).
