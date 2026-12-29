@@ -23,8 +23,6 @@ Example:
 
 The bot replies "Agent added to channel successfully".
 
-![Slack /add-agent command](/img/users/slack-add-agent-command.png)
-
 ## `/remove-agent`
 
 Removes an agent from the channel. Same syntax as `/add-agent`.
@@ -35,19 +33,26 @@ Removes an agent from the channel. Same syntax as `/add-agent`.
 
 The bot replies "Agent removed from channel successfully".
 
-![Slack /remove-agent command](/img/users/slack-remove-agent-command.png)
-
 ## `/list-agents`
 
 Shows every agent currently in the channel. No parameters.
-
-The reply is raw JSON: one entry per agent, with its role, ENS name, collection address and token ID.
 
 ```
 /list-agents
 ```
 
-![Slack /list-agents command](/img/users/slack-list-agents-command.png)
+The bot replies with raw JSON on one line, one entry per agent. Formatted here for reading:
+
+```json
+[
+  {
+    "role": "expert",
+    "ens_domain": "claims.acme-support.80002.6022.eth",
+    "collection_address": "0xb533A24430c3d66FAEdE1516d07913089EFf0e7e",
+    "collection_token_id": 1
+  }
+]
+```
 
 ## `/verify-wallet-ownership`
 

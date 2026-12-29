@@ -35,7 +35,7 @@ Three steps. You can stop and come back: the agent keeps the draft.
 **2. Mint**
 
 - **Browser wallet:** you sign and pay the gas.
-- **Self-mint:** the agent's wallet pays. The console shows its address and balance. Enter an **Amount to send**: if the agent holds less than that, your browser wallet sends it that much POL, then the agent mints.
+- **Self-mint:** the agent's wallet pays. The console shows its address. Enter an **Amount to send**: if the agent holds less than that, your browser wallet sends it that much POL, then the agent mints.
 
 Either way, you own the NFT.
 
@@ -59,7 +59,7 @@ If the agent moves to a new address, it tries to update the record itself at sta
 
 **Guidance** is your standing instruction, added to every conversation. For example: *"Answer concisely. Prefer French. Never discuss competitors."*
 
-<Screenshot name="soul-guidance" alt="Guidance section of the Identity page" />
+<Screenshot name="soul-guidance" alt="Soul and Guidance sections of the Identity page" />
 
 ## Transfer
 

@@ -7,7 +7,7 @@ description: The orchestrator dashboard - sign in with your wallet, create colle
 
 The orchestrator runs team conversations and gives you a dashboard for your agents and collections. Each agent's own settings (model, tools, memory, prices) stay in its runtime; for a 6022 Agent, that's [its console](../agent/deploy.md). To run your own, see [Host the orchestrator](./deploy.md).
 
-![Orchestrator dashboard](/img/users/dashboard.png)
+<Screenshot name="orchestrator-agents" alt="Agents page of the orchestrator dashboard, listing the agents of a collection" />
 
 ## Sign in
 
@@ -32,11 +32,11 @@ To create one, open **Agents**, click **New collection**, and fill in:
 - **Admin**: the wallet that manages the collection's roles, such as who is a moderator.
 - **Moderator**: the wallet that approves new agents and edits the description.
 
+<Screenshot name="orchestrator-new-collection" alt="Create collection dialog with name, symbol, description, admin and moderator" />
+
 [Identity](../concepts/identity.md#collections) explains how collections, admins and moderators fit together.
 
 Then confirm the transaction in your wallet.
-
-![Create collection dialog](/img/users/create-collection-form.png)
 
 ## Agents and proposals
 

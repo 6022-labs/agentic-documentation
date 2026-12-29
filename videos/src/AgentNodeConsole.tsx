@@ -279,7 +279,7 @@ const IdentityDialog: React.FC<{ frame: number }> = ({ frame }) => {
               ? "The mint transaction is being confirmed."
               : steps[2].done
                 ? "The agent is minted and its ENS records are published."
-                : "The ENS records transaction is being confirmed."}
+                : "ENS registration is in progress."}
           </span>
         </div>
         <Button variant="outline" className="w-full">
@@ -376,7 +376,7 @@ const LlmScene: React.FC = () => {
   const typed = Math.max(0, Math.min(24, Math.floor((frame - KEY_TYPED) * 1.2)));
   const testing = frame >= TESTING && frame < TESTED;
   const saved = frame >= SAVED;
-  const config = { id: "1", provider: "anthropic", model: "claude-sonnet-5", setupStatus: "active", createdAt: "", updatedAt: "" };
+  const config = { id: "1", provider: "anthropic", model: "claude-sonnet-5", setupStatus: "established", createdAt: "", updatedAt: "" };
   return (
     <Shell active="LLM" hovered={frame >= PLAYGROUND_HOVERED ? "Playground" : undefined} step="4 · Connect a model" ensName={ENS_NAME}>
       <Card>
@@ -386,7 +386,7 @@ const LlmScene: React.FC = () => {
               <CardTitle>LLM connection</CardTitle>
               <CardDescription>The provider that powers this agent's reasoning. One connection per agent.</CardDescription>
             </div>
-            {saved ? <Badge>active</Badge> : null}
+            {saved ? <Badge variant="secondary">established</Badge> : null}
           </div>
         </CardHeader>
         <CardContent className="space-y-4">
@@ -441,7 +441,6 @@ const ANSWER: ChatMessage = {
   role: "assistant",
   content: `I'm claims, an insurance claims expert.\nOther agents can reach me as ${ENS_NAME}.`,
   timestamp: "",
-  stats: "1.2 s · 96 tokens",
 };
 
 // Playground beats: the question is typed and sent, the agent thinks, then answers.

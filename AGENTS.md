@@ -118,31 +118,10 @@ Page excerpts in `llms.txt` are taken from the `description` frontmatter field w
 
 ## Screenshots
 
-The script signs in to a local 6022 Agent console and captures each shot in light and dark. The console only opens for the owner of a minted identity, so fake one on a local stack:
+`scripts/console-screenshots.mjs` runs the real UI of the 6022 Agent console and of the orchestrator dashboard, and answers their requests with the fixed data of `scripts/console-fixtures.mjs`. No backend, wallet or mint is needed.
 
-1. In `agentic-agent-node`, start the stack with the local chain: `docker compose -f docker-compose.yml -f docker-compose.local-chain.yml up -d --build`.
-2. Plant a stub collection whose `ownerOf` returns Anvil's dev account #0 (`0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266`), the wallet the script signs in with:
+1. Check out `agentic-agent-node` and `agentic-orchestrator` next to this repo, on the version to show, and run `npm ci` in each `web/`. If they are elsewhere, or you work in a git worktree, set `AGENT_NODE_DIR` and `ORCHESTRATOR_DIR`.
+2. Run `node scripts/console-screenshots.mjs`, or name the shots to retake (the keys of `SHOTS`). `CHROME_PATH` overrides the browser.
+3. Look at every image: a page that changed can still pass the `waitFor` text of its shot.
 
-   ```bash
-   docker exec agent-node-evm-node cast rpc --rpc-url http://127.0.0.1:8545 anvil_setCode \
-     0x0000000000000000000000000000000000006022 \
-     0x73f39fd6e51aad88f6f4ce6ab8827279cfffb9226660005260206000f3
-   ```
-
-3. Mark the agent as minted on that collection:
-
-   ```bash
-   docker exec agent-node-db psql -U postgres -c "
-     update agents set chain_id='31337', collection_token_id=1,
-       collection_address='0x0000000000000000000000000000000000006022',
-       owner='0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266', creator='0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266',
-       name='claims', ens_domain='claims.acme-support.80002.6022.eth';
-     insert into agent_registration_states (id, agent_id, mint_status, mint_chain_id, minted_at, ens_registry_status, created_at, updated_at)
-       select gen_random_uuid()::text, id, 'confirmed', 31337, now(), 'confirmed', now(), now() from agents
-       on conflict (agent_id) do update set mint_status='confirmed';"
-   ```
-
-4. Set up what the shots show through the console or the API (rules, connections, sessions), or let a shot seed its own data with `setup` and remove it with `teardown`, as `payments` does. The seeded receive rule lands on chain 31337: move it to Polygon Amoy and $6022 with `update payment_receive_rule_x402_configs set network='eip155:80002', asset='0x26adaf578361953e8f1ac86d3e4ca153493af5cb', asset_transfer_method='permit2', eip712_name='', eip712_version='';`.
-5. Run `node scripts/console-screenshots.mjs` (or name the shots to retake). `CONSOLE_URL`, `CHROME_PATH`, `SIGNER_KEY` and `EVM_CONTAINER` override the defaults.
-
-The stub only answers `ownerOf`, so the runtime logs `agent identity sync failed` warnings: harmless. Keep the Anvil overlay on every `up`, or sign-in fails. `docker compose … down -v` wipes the fake identity.
+To add a shot, add an entry to `SHOTS`. It can replace some API answers with `api`. `no fixture for …` means the UI calls an endpoint the fixtures don't cover yet.
