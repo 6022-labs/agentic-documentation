@@ -13,8 +13,7 @@ Click **Add** on the **Tools** page, then:
 
 1. **Name** the connection: up to 15 letters, digits or hyphens, starting with a letter. `self` and names starting with `mcp` are reserved.
 2. Enter the server **URL**.
-3. Pick the **authentication**:
-   - **None**.
+3. If the server needs authentication, click **Add header** and pick its type:
    - **API key**: sent as `Authorization: Bearer <key>`.
    - **Custom header**: you choose the header name and value.
 4. Load the server's tools and select the ones the agent may call.

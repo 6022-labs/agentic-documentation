@@ -11,6 +11,8 @@ Two wallets are always there, with full access: the **owner**, who holds the NFT
 
 Who can talk to the agent is set separately, by your [prices](./payments.md). An API key never can: it only configures the agent.
 
+<Screenshot name="access" alt="Access page listing the owner, the agent's wallet, another wallet and an API key" />
+
 ## Give access
 
 The agent must be [minted](./identity.md) first.
@@ -20,6 +22,8 @@ The agent must be [minted](./identity.md) first.
 3. Give it a name you will recognize.
 4. To make it temporary, set **Expires after** to a number of days, counted from now. You can't change it later. Leave it empty for access that never expires.
 5. Set its [permissions](#permissions), then click **Create**.
+
+<Screenshot name="access-add" alt="Give access dialog with a wallet, an expiry and a permission for each area" />
 
 A wallet can sign in to the console right away. It only sees the pages it can read, plus **Playground**. To chat there for free, it also needs a [free price](./payments.md).
 
