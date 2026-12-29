@@ -30,7 +30,7 @@ Hosted providers are the quickest way to start, but your prompts go through them
 
 ## Amazon Bedrock
 
-Set the base URL to the regional endpoint, for example `https://bedrock-runtime.us-east-1.amazonaws.com`. The console reads the region from it. The key must be an **Amazon Bedrock API key** (IAM access keys don't work). Request access to the model in that region first.
+Set the base URL to the regional endpoint, for example `https://bedrock-runtime.us-east-1.amazonaws.com`. The console reads the region from it. The key must be an **Amazon Bedrock API key** (IAM access keys don't work). Request access to the model in that region first. If you change the base URL later, enter the key again.
 
 ## Ollama
 

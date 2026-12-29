@@ -51,6 +51,10 @@ A2A errors and `502` are never charged.
 
 | Symptom | Fix |
 | --- | --- |
+| `401` with `not_authorized` | This wallet isn't on the agent's [Access](./agent/access.md) page. Ask its owner to add it. After a transfer, the agent may not have noticed its new owner yet: see [Transfer](./agent/identity.md#transfer). |
+| `401` with `access_expired` | The access of this wallet or key has ended. [Remove it and give a new one](./agent/access.md#change-or-remove-access). |
+| `401` with `invalid_api_key` | The key is wrong or was removed. Create a new one. |
+| `403` with `permission_denied` | The wallet or key lacks a [permission](./agent/access.md#permissions) for this. |
 | The model doesn't answer | See [Models](./agent/models.md#when-it-doesnt-answer). Test in **Playground** first. |
 | An MCP server fails | See [MCP servers](./agent/mcp-servers.md#troubleshooting). |
 | You can't save a paid price, or the network is missing | The agent has no x402 facilitator for that chain, so it refuses paid prices there. See [Prices and budgets](./agent/payments.md#receiving-real-money). |

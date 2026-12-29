@@ -81,7 +81,7 @@ Both policies have the same routes. Use `payment-receive-policy` for prices and 
 | `PUT /api/config/payment-receive-policy/rules/:id` | Change a rule. |
 | `DELETE /api/config/payment-receive-policy/rules/:id` | Remove a rule. |
 
-Send your token as a bearer token, as in [Use the API](./identity.md#use-the-api). The request bodies are in the reference at `/api/swagger/`.
+Send your token or [API key](./access.md#give-access) as a bearer token, as in [Use the API](./identity.md#use-the-api). The request bodies are in the reference at `/api/swagger/`.
 
 ## Next
 

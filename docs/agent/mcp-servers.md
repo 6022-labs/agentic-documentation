@@ -19,7 +19,7 @@ Click **Add** on the **Tools** page, then:
    - **Custom header**: you choose the header name and value.
 4. Load the server's tools and select the ones the agent may call.
 
-Credentials go to Vault and are never shown again.
+Credentials go to Vault and are never shown again. If you change the URL to another server, enter them again: the agent never sends them to a server you didn't enter them for.
 
 <Screenshot name="mcp-add" alt="Add MCP connection dialog" />
 

@@ -45,6 +45,7 @@ const sidebars: SidebarsConfig = {
             "agent/mcp-servers",
             "agent/memory",
             "agent/payments",
+            "agent/access",
             "agent/mcp-access",
           ],
         },
