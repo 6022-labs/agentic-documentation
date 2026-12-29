@@ -63,7 +63,7 @@ If the agent moves to a new address, it tries to update the record itself at sta
 
 ## Transfer
 
-On **Identity**, click **Transfer** to send the NFT to another wallet. The new holder becomes the owner, and you are signed out.
+On **Identity**, click **Transfer** to send the NFT to another wallet. The new holder becomes the owner, and the console signs you out. A token you already gave to a script or an assistant can keep working for up to 30 minutes by default.
 
 The **Owner free access** rule is created at mint for the first owner, and a transfer doesn't update it:
 
