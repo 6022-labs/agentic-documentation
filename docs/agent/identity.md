@@ -14,8 +14,8 @@ Connect your wallet and sign the message. This is Sign-In with Ethereum, and it 
 <Screenshot name="sign-in" alt="Wallet picker on the console sign-in page" />
 
 - Before the agent is minted, any wallet can sign in.
-- After the mint, only the wallet that holds its NFT can. The agent checks this on-chain at every sign-in.
-- After a transfer, the previous owner can't sign in again. Their open session ends at its next renewal, within 30 minutes by default (`JWT__TOKEN_TTL`).
+- After the mint, these wallets can sign in: the owner (the wallet that holds its NFT), the agent's own wallet, and the wallets you add on the [Access](./access.md) page.
+- After a [transfer](#transfer), the previous owner is signed out once the agent notices its new owner.
 - The console renews the session in the background for up to 7 days after sign-in (`JWT__REFRESH_TTL`), if opened at least once a day (`JWT__REFRESH_IDLE_TTL`).
 
 ## The wizard
@@ -63,7 +63,7 @@ If the agent moves to a new address, it tries to update the record itself at sta
 
 ## Transfer
 
-On **Identity**, click **Transfer** to send the NFT to another wallet. The new holder becomes the owner, and the console signs you out. A token you already gave to a script or an assistant can keep working for up to 30 minutes by default.
+On **Identity**, click **Transfer** to send the NFT to another wallet. The console signs you out. The agent notices its new owner the next time it checks the chain: while it is in use, at most every 10 minutes by default, and when it restarts. Until then the new owner can't sign in, and the previous owner still can. If the agent is idle, send it a message to make it check.
 
 The **Owner free access** rule is created at mint for the first owner, and a transfer doesn't update it:
 
@@ -72,9 +72,11 @@ The **Owner free access** rule is created at mint for the first owner, and a tra
 
 So add the new owner to the rule on the [Prices and budgets](./payments.md) page before you transfer. Once they have signed in, they can remove your address.
 
+The other wallets and API keys on the [Access](./access.md) page also keep their access. Remove the ones the new owner shouldn't inherit.
+
 ## Use the API
 
-Everything in the console is also an API call. The full reference is served by the agent at `/api/swagger/`. To get a token:
+Everything in the console is also an API call. The full reference is served by the agent at `/api/swagger/`. Once the agent is minted, scripts can use an [API key](./access.md#give-access) from the **Access** page. Before the mint, or if you prefer, get a token with your wallet:
 
 ```bash
 # 1. Ask for a sign-in message.
@@ -87,18 +89,18 @@ curl -s -X POST https://claims.example.com/api/auth/verify \
 # → {"token":"eyJhbGciOiJIUzI1NiIs…","expiresAt":"…","refreshToken":"eyJhbGciOiJIUzI1NiIs…","refreshExpiresAt":"…"}
 ```
 
-Send it as `Authorization: Bearer <token>`. For example, to create the identity without the console:
+Send the token or the API key as `Authorization: Bearer …`. For example, to create the identity without the console, with a token:
 
 ```bash
 # Save the draft.
 curl -X POST https://claims.example.com/api/agent/registration \
-  -H "Authorization: Bearer $OWNER_JWT" \
+  -H "Authorization: Bearer $TOKEN" \
   -F chainId=137 -F collectionAddress=0xYourCollection -F name=claims \
   -F 'attributes={"role":"expert"}' -F image=@claims.png
 
 # Mint with the agent's wallet and publish ENS (fund it with POL first).
 curl -X POST https://claims.example.com/api/agent/registration/self \
-  -H "Authorization: Bearer $OWNER_JWT"
+  -H "Authorization: Bearer $TOKEN"
 ```
 
 An assistant can make these calls for you: see [MCP access](./mcp-access.md).

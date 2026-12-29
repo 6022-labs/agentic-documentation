@@ -20,13 +20,13 @@ When a transcript grows past `token.max_tokens_per_request` (default `100000`), 
 
 ## Who can reach a session
 
-A session belongs to the wallet that created it. If another caller sends the same `contextId`, the call is refused (A2A error `-32602`, `409` on `/api/responses`), so they never see your transcript. The owner can open and continue every session.
+A session belongs to the wallet that created it. If another caller sends the same `contextId`, the call is refused (A2A error `-32602`, `409` on `/api/responses`), so they never see your transcript. The owner can open and continue every session. So can anyone with access to **Memory** on the [Access](./access.md) page: **Read** to open them, **Read and write** to continue them.
 
-The agent can look through sessions with its memory tools (on by default), but it only sees the sessions of the current caller (all of them for the owner). When a request mentions something discussed before, the agent can list those sessions and tell the caller which one fits. The caller then continues with that session's id. No tool loads another session's transcript into the current one.
+The agent can look through sessions with its memory tools (on by default), but it only sees the sessions of the current caller (all of them for a caller who can read **Memory**). When a request mentions something discussed before, the agent can list those sessions and tell the caller which one fits. The caller then continues with that session's id. No tool loads another session's transcript into the current one.
 
 Good names help: put the customer number, the ticket or the contract in the name. Still, keep personal data out of session names. On a public agent, turn the memory tools off in [Tools](./tools.md) if it doesn't need them.
 
-In **Playground**, a message you send in a customer's session continues that session: the agent reads the customer's transcript, and your turn stays in it. Click **New chat** to test without touching it.
+In **Playground**, with write access to **Memory**, a message you send in a customer's session continues that session: the agent reads the customer's transcript, and your turn stays in it. Click **New chat** to test without touching it.
 
 ## Give it context in advance
 
@@ -58,18 +58,18 @@ Keep these messages short, and make sure they agree with each other. If two mess
 
 ```bash
 curl -X POST https://claims.example.com/api/conversations \
-  -H "Authorization: Bearer $OWNER_JWT" -H 'Content-Type: application/json' \
+  -H "Authorization: Bearer $TOKEN" -H 'Content-Type: application/json' \
   -d '{"name":"refund procedure"}'
 
 curl -X POST https://claims.example.com/api/conversations/$SESSION_ID/messages \
-  -H "Authorization: Bearer $OWNER_JWT" -H 'Content-Type: application/json' \
+  -H "Authorization: Bearer $TOKEN" -H 'Content-Type: application/json' \
   -d '{"messages":[
         {"role":"user","content":"What are the steps for processing a refund?","timestamp":"2026-01-01T09:00:00Z"},
         {"role":"assistant","content":"1) Check the purchase is under 30 days old. 2) …","timestamp":"2026-01-01T09:00:01Z"}
       ]}'
 ```
 
-Each message needs a `timestamp`. Increasing timestamps keep the messages in order. See [Use the API](./identity.md#use-the-api) for the token.
+Each message needs a `timestamp`. Increasing timestamps keep the messages in order. Use a [token](./identity.md#use-the-api), or an [API key](./access.md#give-access) with write access to **Memory**.
 
 ## Next
 
