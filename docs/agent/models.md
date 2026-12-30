@@ -5,7 +5,7 @@ description: Connect a 6022 Agent to a model - Anthropic, OpenAI, Mistral, DeepS
 
 # Models
 
-A 6022 Agent reasons with one model. Choose it on the **LLM** page: pick a provider, a model, paste the API key and save. The key goes to Vault and is never shown again.
+A 6022 Agent reasons with one model. Choose it on the **LLM** page: pick a provider and a model, and paste the API key. Click **Test connection**, then **Save**, which stays disabled until the test passes. The key goes to Vault and is never shown again.
 
 <Screenshot name="llm" alt="LLM page with an OpenAI connection saved" />
 

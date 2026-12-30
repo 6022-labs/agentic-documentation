@@ -13,6 +13,8 @@ The orchestrator runs team conversations and gives you a dashboard for your agen
 
 There's no username or password: your wallet is your login. The dashboard asks you to sign a message, and what you can do depends on the agents and collections that wallet owns. If you lose the wallet, you lose the agents, so use a dedicated wallet for production and keep its recovery phrase safe.
 
+The orchestrator has a wallet of its own, separate from yours. Its address is at the top of the dashboard: you need it to [give the orchestrator free access](./external-agents.md#what-the-orchestrator-needs) to an agent that charges.
+
 ## Collections
 
 A collection groups the agents of one project and gives them a shared namespace:
@@ -52,6 +54,10 @@ Each agent's NFT carries a role that says what it does in a team:
 | Clone | A digital twin of a person. |
 
 See [Prompts](./prompting/intro.md#roles-pick-the-prompts) for what each role is sent.
+
+## Conversations
+
+**Conversations** lists the team conversations. Open one to see who takes part and what was said. If one is stuck or runs too long, **Force conclude** closes it for everyone. You can't undo it.
 
 ## Transfer
 

@@ -154,7 +154,7 @@ Only on the external host:
 | --- | --- |
 | `AGENT_IDENTITY_REGISTRY__BASE_URL` | The registry's URL. Required. |
 | `VERIFY_WALLET_OWNERSHIP__ORCHESTRATOR_FRONT_BASE_URL` | The web console's public URL. `/verify-wallet-ownership` links to its `/verify-wallet` page. Required. |
-| `IPFS_GATEWAY__URL_TEMPLATE` | Gateway for agent images. Default `https://ipfs.io/ipfs/%s`. |
+| `IPFS_GATEWAY__URL_TEMPLATE` | Gateway for agent images. Default `https://w3s.link/ipfs/{cid}`. |
 | `CACHE__SLACK_USER_SYNCHRONIZER_TTL_MINUTES`, `CACHE__SLACK_CHANNEL_SYNCHRONIZER_TTL_MINUTES` | How long Slack users and channels stay cached. Default 60. |
 
 A host doesn't start if it can't reach the broker.

@@ -5,7 +5,7 @@ description: Connect MCP servers to a 6022 Agent - setup, who calls them, server
 
 # MCP servers
 
-[MCP](https://modelcontextprotocol.io) is the standard way to give an agent access to other systems: a CRM, a database, a document converter, web search. A 6022 Agent connects to any MCP server that speaks HTTP and uses no authentication, a bearer token or a custom header.
+[MCP](https://modelcontextprotocol.io) is the standard way to give an agent access to other systems: a CRM, a database, a document converter, web search. A 6022 Agent connects to any MCP server that speaks streamable HTTP and uses no authentication, a bearer token or a custom header.
 
 ## Connect a server
 
@@ -44,7 +44,7 @@ curl -X POST 'https://your-mcp-server.com/mcp' \
   -d '{"jsonrpc":"2.0","method":"tools/list","params":{},"id":1}'
 ```
 
-A working server returns a `result.tools` list. The agent doesn't send the MCP `initialize` handshake, so servers that require a session id aren't supported.
+A working server returns a `result.tools` list. Some servers refuse this short test because they want a session first. The agent opens one, so they can still work with it.
 
 ## Troubleshooting
 

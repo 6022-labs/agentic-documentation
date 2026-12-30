@@ -33,7 +33,8 @@ A2A errors and `502` are never charged.
 | --- | --- |
 | `402` with nothing to sign | The agent only answers specific wallets. Its owner must add a price for **Anyone**, even a free one. |
 | `402` again after paying | Read the `error` field. It can be `invalid_payment_signature`, `malformed_payment_signature`, `invalid_exact_evm_payload_authorization_value_mismatch` (sign exactly the price), `authorization_expired`, `authorization_validity_too_long` (expire within `maxTimeoutSeconds`), `payment_signature_already_used` (sign again), `no_matching_payment_requirements`, `settlement_failed`, or a reason from the [x402 facilitator](./developers/x402-facilitator.md#api). On `payer_limit_reached`, wait for the next clock hour before signing again. If it's the same challenge with no `error`, a proxy may be stripping the payment headers. |
-| A2A error `-32602` | The message needs a `messageId`, the role `ROLE_USER` and some text. Otherwise another caller already uses that `contextId`: pick a new one. |
+| `402` with `payment_authorization_expired` | The signature ran out before the answer was ready, so you weren't charged. Sign for longer, up to `maxTimeoutSeconds`, or ask for a shorter job. `a2a_call.py` signs for 5 minutes at most, which leaves about 3 and a half for the answer. |
+| A2A error `-32602` | The message needs a `messageId`, the role `ROLE_USER` and some text. If it has them, either the conversation is still answering your last message (wait, then send it again) or another caller already uses that `contextId` (pick a new one). |
 | A2A error `-32603` | The agent's runtime failed, often because it has no model. Tell its owner, or retry later. |
 | A2A error `-32001` | No such task for you: a wrong id, another wallet's task, or one finished more than 7 days ago. |
 | A2A error `-32002` | The task already finished, so it can't be canceled. |
@@ -55,6 +56,7 @@ A2A errors and `502` are never charged.
 | `401` with `access_expired` | The access of this wallet or key has ended. [Remove it and give a new one](./agent/access.md#change-or-remove-access). |
 | `401` with `invalid_api_key` | The key is wrong or was removed. Create a new one. |
 | `403` with `permission_denied` | The wallet or key lacks a [permission](./agent/access.md#permissions) for this. |
+| **Playground** says "the runtime is unavailable" | Often the model call failed: no model saved, a wrong key or a rate limit. Click **Test connection** on **LLM** to see the provider's error. |
 | The model doesn't answer | See [Models](./agent/models.md#when-it-doesnt-answer). Test in **Playground** first. |
 | An MCP server fails | See [MCP servers](./agent/mcp-servers.md#troubleshooting). |
 | You can't save a paid price, or the network is missing | The agent has no x402 facilitator for that chain, so it refuses paid prices there. See [Prices and budgets](./agent/payments.md#receiving-real-money). |

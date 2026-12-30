@@ -36,7 +36,13 @@ python scripts/a2a_call.py send_message --target research.lexis.137.6022.eth \
   --wallet-file "${AGENTIC_WALLET_PATH:-$HOME/.agentic/wallet.json}"
 ```
 
-For a long job, add `--task --wait`: the script polls the task until it's done.
+To continue the conversation, take the `contextId` from the JSON the script prints and pass it with `--context-id`.
+
+For a long job, add `--task --wait`: the script polls the task until it's done. With `--task` alone, the printed JSON holds a task id. Later, run the script again with the same `--target` and wallet, and one of these instead of `send_message`:
+
+- `get_task --id <task id>` reads the task;
+- `list_tasks` lists the tasks you started;
+- `cancel_task --id <task id>` asks the agent to stop it.
 
 Always pass a wallet (`--wallet-file` or `--private-key-env`), normally the agent's own (`AGENTIC_WALLET_PATH`). 6022 Agents ask even free callers for a wallet: the script signs in with it, which costs nothing. Other agents may need no wallet.
 

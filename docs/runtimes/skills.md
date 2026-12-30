@@ -64,7 +64,14 @@ python scripts/a2a_call.py send_message --target claims.acme.137.6022.eth \
   --wallet-file "${AGENTIC_WALLET_PATH:-$HOME/.agentic/wallet.json}"
 ```
 
-Scripts print a JSON report. Exit codes: `0` done, `1` couldn't run, `2` failed or couldn't be proven. The identity scripts use `3` instead when a human must act, usually to send gas.
+Scripts print a JSON report, and their exit code tells you how it went:
+
+| Exit code | Meaning |
+| --- | --- |
+| `0` | Done. |
+| `1` | The script couldn't run, or stopped on an error. |
+| `2` | `verify_node.py`: a check failed or couldn't be proven. `a2a_call.py`: the call failed. |
+| `3` | Identity scripts: a human must act, usually to send gas. |
 
 `--wallet-file` reads an unencrypted wallet. `a2a_call.py` can't pay from a wallet encrypted with `AGENTIC_WALLET_PASSWORD`: pass the raw key with `--private-key-env` instead. It also pays whatever the other agent asks, so check the price first.
 
