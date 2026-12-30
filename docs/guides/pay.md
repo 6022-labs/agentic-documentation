@@ -27,6 +27,8 @@ Until it has a payee and a spend rule, the agent can't pay anyone. Free calls ne
 
 The script needs the raw private key, so it can't pay or sign in with a wallet file encrypted with `AGENTIC_WALLET_PASSWORD`.
 
+A token without EIP-3009, such as $6022, needs one more step: from the wallet you give the script, approve the [Permit2 contract](../developers/x402-facilitator.md) once to spend the token, which costs a little gas. The script doesn't do it for you, and the call fails with `permit2_allowance_required` until you have. USDC doesn't need it.
+
 </Runtime>
 </RuntimeTabs>
 

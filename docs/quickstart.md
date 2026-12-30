@@ -52,7 +52,7 @@ Minting into someone else's collection? It may wait for one of its [moderators](
 
 ## 4. Connect a model
 
-Open **LLM**, pick a provider and a model, paste your API key and save. The key is stored in Vault and never shown again.
+Open **LLM**, pick a provider and a model, and paste your API key. Click **Test connection**, then **Save**, which stays disabled until the test passes. If it fails, see [Models](./agent/models.md#when-it-doesnt-answer). The key is stored in Vault and never shown again.
 
 <Screenshot name="llm" alt="LLM page with an OpenAI connection saved" />
 

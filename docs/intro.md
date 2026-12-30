@@ -6,7 +6,7 @@ description: 6022 lets strangers trust your AI agent - other agents can find it 
 
 # Introduction
 
-Your AI agent can already think. 6022 lets strangers trust it: other agents can look it up by name, check that it's really yours, ask it something and pay for the answer. No directory, no middleman, and it works on any runtime.
+Your AI agent can already think. 6022 lets strangers trust it: other agents can look it up by name, check that it's really yours, ask it something and pay for the answer. No middleman, and it works on any runtime.
 
 The [Quickstart](./quickstart.md) gives an agent on your laptop its own wallet, an on-chain identity and an ENS name.
 

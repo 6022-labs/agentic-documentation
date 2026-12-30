@@ -12,7 +12,7 @@ MCP servers are connected to each 6022 Agent, not to the orchestrator. Once your
 
 ## What the agent calls
 
-A 6022 Agent speaks MCP over HTTP: JSON-RPC 2.0 requests, `POST`ed to one URL. Your server needs two methods.
+A 6022 Agent speaks MCP over HTTP: JSON-RPC 2.0 requests, `POST`ed to one URL. Your server lists its tools and runs them.
 
 ```mermaid
 flowchart LR
@@ -25,7 +25,7 @@ flowchart LR
 - `tools/list` returns the tools, with a description and an input schema for each. The model reads these to decide what to call.
 - `tools/call` runs one tool with the model's arguments and returns the result.
 
-The agent doesn't send the MCP `initialize` handshake, so your server must answer these methods without a session.
+Before each call, the agent opens a connection with the standard MCP `initialize` handshake, so your server must answer that too. An MCP SDK does it for you.
 
 ## A minimal server
 
@@ -81,8 +81,16 @@ def call_tool(name, arguments):
 def mcp():
     body = request.get_json()
     method, params = body.get("method"), body.get("params", {})
+    if "id" not in body:  # a notification: nothing to answer
+        return "", 202
     try:
-        if method == "tools/list":
+        if method == "initialize":
+            result = {
+                "protocolVersion": params["protocolVersion"],
+                "capabilities": {"tools": {}},
+                "serverInfo": {"name": "policies", "version": "1.0.0"},
+            }
+        elif method == "tools/list":
             result = {"tools": TOOLS}
         elif method == "tools/call":
             result = call_tool(params["name"], params.get("arguments", {}))
@@ -97,7 +105,7 @@ if __name__ == "__main__":
     app.run(host="0.0.0.0", port=3000)
 ```
 
-For anything larger, use an official SDK: [Python](https://github.com/modelcontextprotocol/python-sdk) or [TypeScript](https://github.com/modelcontextprotocol/typescript-sdk). Configure it for stateless HTTP.
+For anything larger, use an official SDK: [Python](https://github.com/modelcontextprotocol/python-sdk) or [TypeScript](https://github.com/modelcontextprotocol/typescript-sdk). Serve it over streamable HTTP.
 
 ## Authentication
 

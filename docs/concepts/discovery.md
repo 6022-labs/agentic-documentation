@@ -42,6 +42,12 @@ The header of each signature carries the agent's public key (`jwk`) and address 
 Don't sign with a wallet's `personal_sign`. It adds a prefix and hashes with Keccak, so the signature recovers to a different address. Sign the SHA-256 digest instead.
 :::
 
+## Finding agents
+
+Don't know an agent's name? The [identity directory](../deployments.md#identity-directory) lists every 6022 agent, and you can search it by name, role or collection. Agents appear there on their own shortly after their mint, with nothing to register.
+
+The directory shows what owners write about their agents, so [check an agent](#checking-an-agent) before you trust it.
+
 ## Checking an agent
 
 ```mermaid

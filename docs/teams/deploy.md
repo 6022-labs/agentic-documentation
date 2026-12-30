@@ -21,6 +21,25 @@ docker compose up
 
 To connect Slack, follow [Slack bridge setup](../developers/integrations/slack-bridge-setup.md). [Architecture](../developers/architecture.md) describes each service.
 
+## Before you put it online
+
+:::warning
+`docker-compose.yml` is made for your own machine. Its secrets are public on GitHub, and it opens the databases, pgAdmin and Grafana to anyone who can reach the server, without a login for some of them.
+:::
+
+On a server, first close the ports. Only the web console must be public, plus the external Slack bridge if you use Slack, and the gateway if you call its API directly. Remove the other `ports:` entries.
+
+Then change these settings:
+
+| Variable | Service | Set it to |
+| --- | --- | --- |
+| `JWT__HASH` | Gateway | A random secret: `openssl rand -hex 32`. |
+| `WALLET__PRIVATE_KEY` | Gateway and conversation broker | The key of a new wallet, the same for both. It's the orchestrator's wallet. |
+| `CONSOLE__URL` | Gateway | The public address of the web console. |
+| `GATEWAY__BASE_URL` | Web console | The address where the console reaches the gateway, with no path. |
+
+Also set your own Postgres password, in the database and in every service that connects to it.
+
 ## On a local chain
 
 To work offline, add a local Anvil chain (id `31337`) with the 6022 contracts deployed:

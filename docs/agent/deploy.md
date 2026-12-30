@@ -76,6 +76,12 @@ Every setting can be set in `appsettings.json` or as an environment variable. Th
 
 To let other browser origins call the agent, such as an x402 client on another site, set `CORS__ALLOW_ORIGINS` to a comma-separated list, or `*` for any.
 
+Also good to know:
+
+- **Image:** you don't have to build it. Use `ghcr.io/6022-labs/agentic-agent-node:main`, for `linux/amd64`. It follows the latest changes, so redeploy to update.
+- **Health check:** point your platform at `/api/ready`. It answers `200` once the agent can take requests.
+- **Rate limit:** the agent accepts 50 requests per second from one IP address. Behind a proxy or a CDN with public addresses, such as Cloudflare, set `PROXY__TRUSTED_PROXIES` to the [default list](https://github.com/6022-labs/agentic-agent-node/blob/main/Dockerfile) plus those addresses. Otherwise every caller looks like the proxy, and they all share one limit.
+
 To add an agent next to shared infrastructure that already exists (database server, Vault, IPFS, Grafana), the [`mount-agent-node`](../runtimes/skills.md) skill does it for you on Railway.
 
 ### Calling other agents

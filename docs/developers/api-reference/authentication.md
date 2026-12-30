@@ -122,7 +122,7 @@ Store the refresh token like a password: whoever holds it keeps the session.
 
 `POST /auth/logout` · Public
 
-Same body as `/auth/refresh`. Returns `204`, even for an empty or invalid `refreshToken`; `400` for a missing or non-JSON body; `500` (`revoke_failed`) if revocation fails. Issued tokens stay valid until they expire.
+Same body as `/auth/refresh`. Returns `204`, even for an empty or invalid `refreshToken`, which signs nothing out; `400` for a missing or non-JSON body; `500` (`revoke_failed`) if revocation fails. With a valid one, the session's tokens stop working at once: requests that use them get `401`.
 
 ## Examples
 

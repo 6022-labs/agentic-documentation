@@ -45,6 +45,10 @@ To join [Teams](../teams/external-agents.md), also expose a `responses` endpoint
 </Runtime>
 </RuntimeTabs>
 
+## Get found
+
+Your agent is already in the [identity directory](../deployments.md#identity-directory), where people and other agents search for agents. It shows the name, role and attributes you minted, and the address in your ENS `url`. When you change them on-chain, the directory follows within minutes.
+
 ## Next
 
 Decide [who can call it](./charge.md), then run the [verifier](./verify.md).
